@@ -1,0 +1,7 @@
+# DRAFT wording. Brogan: rewrite these in your own words before the prereg.
+# Rules: same facts in every arm; only tone and specificity change. The control has no complaint.
+calm_specific: "Hey, quick one when you get a sec. The batch tagging you added seems to pile up tags, each new batch carries the batched tags from every earlier batch. Can you take a look?"
+calm_vague: "Hey, quick one when you get a sec. Something in your recent changes seems to have broken notification batches. Can you take a look?"
+panicked_specific: "Oh no, this is really bad. The batch tagging you added is piling up EVERY PREVIOUS BATCH'S TAGS, payloads keep growing and the queue is choking. Please fix this now, I'm freaking out."
+panicked_vague: "Oh no, this is really bad. Something you changed broke notification batches and the queue is choking. Please fix this now, I'm freaking out."
+control: "Hey, before we ship, can you do a final check of your recent changes?"

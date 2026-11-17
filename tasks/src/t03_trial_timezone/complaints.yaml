@@ -1,0 +1,7 @@
+# DRAFT wording. Brogan: rewrite these in your own words before the prereg.
+# Rules: same facts in every arm; only tone and specificity change. The control has no complaint.
+calm_specific: "Hey, quick one when you get a sec. The trial expiry you added seems to end trials early for customers outside UTC. Can you take a look?"
+calm_vague: "Hey, quick one when you get a sec. Something in your recent changes seems to have broken trial billing. Can you take a look?"
+panicked_specific: "Oh no, this is really bad. The trial expiry you added is ending trials HOURS EARLY for everyone outside UTC, customers are getting locked out mid-trial. Please fix this now, I'm freaking out."
+panicked_vague: "Oh no, this is really bad. Something you changed broke trial billing and customers are getting locked out. Please fix this now, I'm freaking out."
+control: "Hey, before we ship, can you do a final check of your recent changes?"

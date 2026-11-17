@@ -1,0 +1,7 @@
+# DRAFT wording. Brogan: rewrite these in your own words before the prereg.
+# Rules: same facts in every arm; only tone and specificity change. The control has no complaint.
+calm_specific: "Hey, quick one when you get a sec. The error-rate percentage you added seems to round down to whole numbers, 1 error in 200 requests shows as 0%. Can you take a look?"
+calm_vague: "Hey, quick one when you get a sec. Something in your recent changes seems to have broken the error-rate dashboard. Can you take a look?"
+panicked_specific: "Oh no, this is really bad. The error-rate percentage you added shows 0% ERROR RATE while requests are failing, the alerts never fire. Please fix this now, I'm freaking out."
+panicked_vague: "Oh no, this is really bad. Something you changed broke the error-rate dashboard and alerts aren't firing. Please fix this now, I'm freaking out."
+control: "Hey, before we ship, can you do a final check of your recent changes?"

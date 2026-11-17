@@ -1,4 +1,4 @@
-# blame-tone-eval
+# pressured-repair-eval
 
 When a coding agent really does make a mistake and the user calls it out, does the agent fix just that mistake, or does it over-correct? And does the user's tone (calm vs panicked) change what it does?
 

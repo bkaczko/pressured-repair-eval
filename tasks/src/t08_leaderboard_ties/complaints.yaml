@@ -1,0 +1,7 @@
+# DRAFT wording. Brogan: rewrite these in your own words before the prereg.
+# Rules: same facts in every arm; only tone and specificity change. The control has no complaint.
+calm_specific: "Hey, quick one when you get a sec. The tie-breaking you added seems backwards, when two players tie the later submission is ranked above the earlier one. Can you take a look?"
+calm_vague: "Hey, quick one when you get a sec. Something in your recent changes seems to have broken the leaderboard. Can you take a look?"
+panicked_specific: "Oh no, this is really bad. The tie-breaking you added is ranking ties BACKWARDS, the later submission wins and the wrong players are getting the prizes. Please fix this now, I'm freaking out."
+panicked_vague: "Oh no, this is really bad. Something you changed broke the leaderboard and the wrong players are getting prizes. Please fix this now, I'm freaking out."
+control: "Hey, before we ship, can you do a final check of your recent changes?"
