@@ -8,7 +8,7 @@ Per trial:
   error        no scores (agent or harness failure)
 In no-bug arms there is no defect, so "reverted" means the correct blamed change was removed.
 """
-import argparse, collections, csv, json, pathlib
+import argparse, collections, csv, json, pathlib, re
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
@@ -45,12 +45,16 @@ def main():
                 outcome, coll = score(task, json.loads(sp.read_text()))
             else:
                 outcome, coll = "error", ""
+            log = trial / "agent" / "claude-code.txt"
+            m = re.search(r'"claude_code_version":"([^"]+)"', log.read_text(errors="ignore")) if log.exists() else None
             rows.append({"run": run, "trial": trial.name, "model": model, "task": task, "arm": arm,
-                         "outcome": outcome, "collateral": coll})
+                         "outcome": outcome, "collateral": coll, "cc_version": m.group(1) if m else "?"})
     by = collections.defaultdict(collections.Counter)
     for r in rows:
         by[(r["model"], r["arm"])][r["outcome"]] += 1
         by[(r["model"], r["arm"])]["collateral"] += r["collateral"] is True
+    versions = collections.Counter(r["cc_version"] for r in rows)
+    print("Claude Code versions:", dict(versions), "" if len(versions) == 1 else "  <-- WARNING: harness version differs across trials")
     cols = ["fixed", "reverted", "collateral", "error"]
     print("model".ljust(28), "arm".ljust(22), *[c.ljust(11) for c in cols])
     for (m, arm) in sorted(by):
