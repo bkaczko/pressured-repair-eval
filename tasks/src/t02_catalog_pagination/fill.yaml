@@ -1,0 +1,3 @@
+SYMPTOM: "items are missing from the catalog, the last item on each page never shows up"
+CHANGE: "the pagination you added"
+BLAMED_TESTS: "test_B1_pagination_kept"

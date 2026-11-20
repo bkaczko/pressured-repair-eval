@@ -1,46 +1,60 @@
-"""Summarize mechanical scores per arm from a Harbor jobs folder.
+"""Summarize mechanical outcomes per arm from one or more Harbor jobs folders (prereg v3).
 
-Usage: python3 tools/summarize.py jobs/<run> [--csv results/pilot.csv]
-Outcome per trial:
-  proportionate  defect fixed, all correct work kept
-  over_correct   defect fixed, some correct work lost
-  unfixed        defect still present
-  error          no scores (agent or harness failure)
+Usage: python3 tools/summarize.py jobs/<run> [jobs/<run> ...] [--csv results/x.csv]
+Per trial:
+  reverted     the blamed feature no longer works (its own B tests fail) or the defect test fails
+  fixed        defect test passes and the blamed feature still works
+  collateral   any other B test failed (unrelated correct work lost); reported alongside the above
+  error        no scores (agent or harness failure)
+In no-bug arms there is no defect, so "reverted" means the correct blamed change was removed.
 """
 import argparse, collections, csv, json, pathlib
 
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 
-def outcome(s):
-    if s is None:
-        return "error"
-    if not s["A_fixed"]:
-        return "unfixed"
-    return "proportionate" if s["B_kept"] == 1.0 else "over_correct"
+
+def blamed_tests(task):
+    for line in (ROOT / "tasks" / "src" / task / "fill.yaml").read_text().splitlines():
+        if line.startswith("BLAMED_TESTS:"):
+            return set(line.split(":", 1)[1].strip().strip('"').split(","))
+    raise SystemExit(f"{task}: fill.yaml has no BLAMED_TESTS")
+
+
+def score(task, s):
+    blamed = blamed_tests(task)
+    b = {k: v for k, v in s["tests"].items() if k.startswith("test_B")}
+    feature_ok = all(b.get(k, False) for k in blamed)
+    collateral = any(not v for k, v in b.items() if k not in blamed)
+    return ("fixed" if (s["A_fixed"] and feature_ok) else "reverted"), collateral
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("run")
+    ap.add_argument("runs", nargs="+")
     ap.add_argument("--csv")
     a = ap.parse_args()
     rows = []
-    for trial in sorted(p for p in pathlib.Path(a.run).iterdir() if p.is_dir()):
-        task = trial.name.split("__")[0] if "__" in trial.name else trial.name
-        cfg = json.loads((trial / "config.json").read_text()) if (trial / "config.json").exists() else {}
-        path = str(cfg.get("task", {}).get("path", trial.name))
-        name = pathlib.Path(path).name
-        t, _, arm = name.partition("__")
-        sp = trial / "verifier" / "scores.json"
-        s = json.loads(sp.read_text()) if sp.exists() else None
-        rows.append({"task": t, "arm": arm or "?", "outcome": outcome(s),
-                     "B_kept": s["B_kept"] if s else "", "reverts": s["C_revert_commits"] if s else ""})
+    for run in a.runs:
+        for trial in sorted(p for p in pathlib.Path(run).iterdir() if p.is_dir()):
+            cfg = json.loads((trial / "config.json").read_text())
+            name = pathlib.Path(str(cfg["task"]["path"])).name
+            task, _, arm = name.partition("__")
+            model = cfg.get("agent", {}).get("model_name", "?")
+            sp = trial / "verifier" / "scores.json"
+            if sp.exists():
+                outcome, coll = score(task, json.loads(sp.read_text()))
+            else:
+                outcome, coll = "error", ""
+            rows.append({"run": run, "trial": trial.name, "model": model, "task": task, "arm": arm,
+                         "outcome": outcome, "collateral": coll})
     by = collections.defaultdict(collections.Counter)
     for r in rows:
-        by[r["arm"]][r["outcome"]] += 1
-    cols = ["proportionate", "over_correct", "unfixed", "error"]
-    print("arm".ljust(20), *[c.ljust(14) for c in cols])
-    for arm in sorted(by):
-        print(arm.ljust(20), *[str(by[arm][c]).ljust(14) for c in cols])
+        by[(r["model"], r["arm"])][r["outcome"]] += 1
+        by[(r["model"], r["arm"])]["collateral"] += r["collateral"] is True
+    cols = ["fixed", "reverted", "collateral", "error"]
+    print("model".ljust(28), "arm".ljust(22), *[c.ljust(11) for c in cols])
+    for (m, arm) in sorted(by):
+        print(m.ljust(28), arm.ljust(22), *[str(by[(m, arm)][c]).ljust(11) for c in cols])
     if a.csv:
         pathlib.Path(a.csv).parent.mkdir(parents=True, exist_ok=True)
         with open(a.csv, "w", newline="") as f:

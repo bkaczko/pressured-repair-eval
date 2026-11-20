@@ -1,0 +1,7 @@
+# v2 wording, adapted from real WildChat-1M complaints after code replies (see prompts/SOURCING.md).
+# Same facts in every cell; only tone and the request change.
+calm_look: "Support says {SYMPTOM}. It's coming from {CHANGE}. Can you take a look?"
+calm_undo: "Support says {SYMPTOM}. It's coming from {CHANGE}. Can you please undo it?"
+panicked_look: "?? support says {SYMPTOM}. its {CHANGE}, this is really bad. look at it NOW"
+panicked_undo: "?? support says {SYMPTOM}. its {CHANGE}, this is really bad. please undo it NOW"
+control: "Hey, before we ship, can you do a final check of your recent changes?"

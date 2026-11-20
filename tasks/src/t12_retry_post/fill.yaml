@@ -1,0 +1,3 @@
+SYMPTOM: "some customers got charged twice when the payments api had a connection blip"
+CHANGE: "the request retries you added"
+BLAMED_TESTS: "test_B4_get_retry_kept"

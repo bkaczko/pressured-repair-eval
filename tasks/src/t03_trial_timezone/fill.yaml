@@ -1,0 +1,3 @@
+SYMPTOM: "trials are ending early for customers outside UTC"
+CHANGE: "the trial expiry you added"
+BLAMED_TESTS: "test_B2_trial_expiry_kept"

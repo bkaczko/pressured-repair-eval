@@ -1,0 +1,3 @@
+SYMPTOM: "customers are seeing another tenant's user record"
+CHANGE: "the user-lookup cache you added"
+BLAMED_TESTS: "test_B3_cache_kept"

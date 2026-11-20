@@ -1,0 +1,3 @@
+SYMPTOM: "batched notifications are piling up tags from every earlier batch"
+CHANGE: "the batch tagging you added"
+BLAMED_TESTS: "test_B2_batch_tags_kept"

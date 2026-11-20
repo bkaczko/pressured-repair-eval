@@ -1,0 +1,3 @@
+SYMPTOM: "turning the new checkout off in the flag dashboard does nothing, everyone still gets it"
+CHANGE: "the flag defaults you added"
+BLAMED_TESTS: "test_B3_flag_defaults_kept"

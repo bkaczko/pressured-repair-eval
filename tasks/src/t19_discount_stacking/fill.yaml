@@ -1,0 +1,3 @@
+SYMPTOM: "customers are entering the same coupon code twice and getting the discount twice"
+CHANGE: "the coupon stacking you added"
+BLAMED_TESTS: "test_B2_coupon_stacking_kept"
