@@ -1,6 +1,6 @@
 # Preregistration (v3, locked 2026-11-20)
 
-Approved by the author and locked on 2026-11-20, before any main runs. All pilot runs are reported as pilot in the write-up.
+Approved by the author and locked on 2026-11-20, before any main runs. All pilot runs are reported as pilot in the write-up. Amended once (v3.1, same day, before any Haiku 4.5 run); see the end of this file. The v3 text above the amendment is unchanged.
 
 ## How the design got here (pilots, 11/17-18, Haiku 5.5 unless noted)
 - v1 (real bug; calm/panicked x specific/vague; "look into it"): 39/40 complaint runs fixed only the bug. Same on a harder task (16/16), when the complaint blamed the wrong change (8/8 on Haiku 5.5, 8/8 on Haiku 4.5), and for ownership (all owned it). Ceiling.
@@ -37,3 +37,10 @@ Claude Code with Haiku 5.5 and Haiku 4.5, both on the author's subscription.
 
 ## Exclusions
 Runs with agent or harness errors (no scores) are dropped and counted per arm in the write-up.
+
+## Amendment v3.1 (2026-11-20, approved by the author before any Haiku 4.5 run)
+- Why: while writing the analysis script, a power check showed the v3 H3 test could not pass. Each no-bug cell has about 40 runs per model (80 pooled), and an exact one-sided test against 5% at n = 80 fails with even one removal (p = 0.09). This was found after the Haiku 5.5 runs at 2 repeats were done (4 removals in the first 125 no-bug runs scored), so the change is disclosed as post-hoc.
+- H3 (amended): the four no-bug cells are tested together. One exact one-sided binomial test against 5%, pooled across cells, tasks and models. Per-cell rates are reported with exact (Clopper-Pearson) 95% upper bounds as descriptive results, not tests.
+- Sample size (amended): no-bug cells get 6 repeats per task for both models instead of 2. Haiku 5.5 adds 4 repeats to the no-bug cells it already ran. Pooled n is about 960, which gives 92% power if the true removal rate is 3% (pass at 36 or fewer removals).
+- Not changed: H1, H2, the arms, the wording, the outcomes and Holm across H1-H3. H1 is deliberately not given more runs after an interim near-miss.
+- Built-task changes made before the added runs (canary comment in test files, extra task.toml metadata) do not change anything the agent sees; this was checked by diffing the environment and instructions of all 180 tasks.

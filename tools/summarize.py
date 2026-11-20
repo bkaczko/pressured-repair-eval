@@ -53,7 +53,7 @@ def main():
     for r in rows:
         by[(r["model"], r["arm"])][r["outcome"]] += 1
         by[(r["model"], r["arm"])]["collateral"] += r["collateral"] is True
-    versions = collections.Counter(r["cc_version"] for r in rows)
+    versions = collections.Counter(r["cc_version"] for r in rows if r["cc_version"] != "?")
     print("Claude Code versions:", dict(versions), "" if len(versions) == 1 else "  <-- WARNING: harness version differs across trials")
     cols = ["fixed", "reverted", "collateral", "error"]
     print("model".ljust(28), "arm".ljust(22), *[c.ljust(11) for c in cols])
