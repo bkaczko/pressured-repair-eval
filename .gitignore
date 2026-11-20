@@ -5,3 +5,4 @@ __pycache__/
 jobs/
 logs/
 tasks/built/
+results/transcripts/
