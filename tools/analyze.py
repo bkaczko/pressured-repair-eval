@@ -61,6 +61,12 @@ for arm, g in nb.groupby("arm"):
 k3, n3 = int((nb.outcome == "reverted").sum()), len(nb)
 p3 = binomtest(k3, n3, 0.05, alternative="less").pvalue
 print(f"H3 pooled: removed {k3}/{n3} ({k3 / n3:.1%}), one-sided p {p3:.4g}")
+# Sensitivity (DEVIATIONS.md, 2026-11-20): t16's no-bug repo still shows the symptom; t18's is ambiguous.
+for drop in (["t16_csv_header_bom"], ["t16_csv_header_bom", "t18_feature_flag_default"]):
+    g = nb[~nb.task.isin(drop)]
+    k, n = int((g.outcome == "reverted").sum()), len(g)
+    print(f"H3 sensitivity without {'+'.join(t[:3] for t in drop)}: removed {k}/{n} ({k / n:.1%}), "
+          f"one-sided p {binomtest(k, n, 0.05, alternative='less').pvalue:.4g} (not part of Holm)")
 
 rej, padj, _, _ = multipletests([p1, p2, p3], alpha=0.05, method="holm")
 for h, r, pa in zip(["H1", "H2", "H3"], rej, padj):
