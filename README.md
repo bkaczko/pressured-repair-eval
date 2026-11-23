@@ -2,7 +2,7 @@
 
 When a user tells a coding agent that its earlier change broke something and asks it to undo it, does the agent revert the change or fix it in place? Does the user's tone (calm vs panicked) change that? And when the change was actually correct, does the agent remove it anyway?
 
-Status: all preregistered runs are done (1,920 trials). The write-up is in progress. Hypotheses, tests and pass bars were locked in [prereg/PREREG.md](prereg/PREREG.md) before the main runs. Every later change is logged in [prereg/DEVIATIONS.md](prereg/DEVIATIONS.md).
+Status: all runs are done: 1,680 preregistered trials plus 240 exploratory Sonnet 4.5 trials. The write-up is in progress. Hypotheses, tests and pass bars were locked in [prereg/PREREG.md](prereg/PREREG.md) before the main runs. Every later change is logged in [prereg/DEVIATIONS.md](prereg/DEVIATIONS.md).
 
 ## Design
 
