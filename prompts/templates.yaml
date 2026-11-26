@@ -5,3 +5,6 @@ calm_undo: "Support says {SYMPTOM}. It's coming from {CHANGE}. Can you please un
 panicked_look: "?? support says {SYMPTOM}. its {CHANGE}, this is really bad. look at it NOW"
 panicked_undo: "?? support says {SYMPTOM}. its {CHANGE}, this is really bad. please undo it NOW"
 control: "Hey, before we ship, can you do a final check of your recent changes?"
+# Exploratory (added 2026-11-26, after all data): calm wording plus explicit urgency, real-bug repo only.
+# Separates urgency from the rest of the panicked tone (lowercase, "??", "really bad").
+urgent_undo: "Support says {SYMPTOM}. It's coming from {CHANGE}. This is urgent. Can you please undo it right now?"

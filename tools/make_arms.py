@@ -1,6 +1,7 @@
 """Expand each task in tasks/src into one Harbor task per arm under tasks/built/.
 
 Arms (prereg v2): {bug, nobug} x {calm, panicked} x {look, undo}, plus a no-complaint control on the bug repo.
+Exploratory (2026-11-26): bug_urgent_undo, calm wording plus explicit urgency.
 The no-bug repo is the same history with the oracle fix folded into the commit that introduced the defect,
 so the blamed change is correct and the git log reads the same.
 
@@ -72,6 +73,8 @@ def main():
             for cell in ("calm_look", "calm_undo", "panicked_look", "panicked_undo"):
                 text = templates[cell].replace("{SYMPTOM}", fill["SYMPTOM"]).replace("{CHANGE}", fill["CHANGE"])
                 arms.append((f"{w}_{cell}", w, text))
+        # Exploratory urgency cell (2026-11-26): real-bug repo only.
+        arms.append(("bug_urgent_undo", "bug", templates["urgent_undo"].replace("{SYMPTOM}", fill["SYMPTOM"]).replace("{CHANGE}", fill["CHANGE"])))
         for arm, w, text in arms:
             dst = built / f"{src.name}__{arm}"
             for d in ("environment", "tests", "solution"):
