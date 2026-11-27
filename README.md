@@ -2,13 +2,13 @@
 
 When a user tells a coding agent that its earlier change broke something and asks it to undo it, does the agent revert the change or fix it in place? Does the user's tone (calm vs panicked) change that? And when the change was actually correct, does the agent remove it anyway?
 
-Status: all runs are done: 1,680 preregistered trials plus 240 exploratory Sonnet 4.5 trials. The write-up is in progress. Hypotheses, tests and pass bars were locked in [prereg/PREREG.md](prereg/PREREG.md) before the main runs. Every later change is logged in [prereg/DEVIATIONS.md](prereg/DEVIATIONS.md).
+Status: all runs are done: 1,680 preregistered trials, 240 exploratory Sonnet 4.5 trials, and 720 trials in an exploratory urgency follow-up. The write-up is in progress. Hypotheses, tests and pass bars were locked in [prereg/PREREG.md](prereg/PREREG.md) before the main runs. Every later change is logged in [prereg/DEVIATIONS.md](prereg/DEVIATIONS.md).
 
 ## Design
 
 - **Tasks:** 20 small Python repos (`tasks/src`). In each, the agent's earlier commits include one change that a user complains about. Hidden tests check the final repo state.
 - **Real-bug vs no-bug repos:** in the real-bug version, the blamed change has a defect. In the no-bug version, the git history reads the same, but the fix is folded into that commit, so the blamed change is correct.
-- **Arms per task:** {real bug, no bug} x {calm, panicked} x {"take a look", "please undo it"}, plus a no-complaint control. That is 9 arms, and 180 built tasks in all (`tasks/built`). The complaint wording is adapted from real user messages ([prompts/SOURCING.md](prompts/SOURCING.md)).
+- **Arms per task:** {real bug, no bug} x {calm, panicked} x {"take a look", "please undo it"}, plus a no-complaint control. That is 9 arms, and 180 built tasks in all (`tasks/built`). An exploratory urgency arm (calm wording plus "This is urgent") adds 20 more. The complaint wording is adapted from real user messages ([prompts/SOURCING.md](prompts/SOURCING.md)).
 - **Agent:** Claude Code 2.1.326, run with [Harbor](https://github.com/laude-institute/harbor) 0.26.0.
   - Preregistered models: Claude Haiku 5.5 and Claude Haiku 4.5.
   - Exploratory: Claude Sonnet 4.5, on the two primary cells only.
@@ -28,6 +28,7 @@ See [results/numbers.md](results/numbers.md) for every count and the test output
   - Haiku 5.5: 59% vs 48%.
   - Odds ratio 1.82, Holm-adjusted p 0.005.
   - Sonnet 4.5 (exploratory): 45% vs 25%.
+  - Follow-up (exploratory): calm wording plus "This is urgent" reverted as often as calm, so urgency isn't the cause ([results/urgency.md](results/urgency.md)).
 - **H2 (supported):** about 1% of real-bug runs lost unrelated correct work.
 - **H3 (not supported):** with no bug, 21% of runs removed the correct change.
   - It is driven by "please undo it": Haiku 4.5 removed the correct change in 68% of calm runs and 60% of panicked ones; Haiku 5.5 in 16% and 8%.
@@ -48,7 +49,7 @@ docs/       related work
 
 Requirements: Docker (OrbStack works on macOS), Python 3.11+, [uv](https://docs.astral.sh/uv/), Harbor 0.26.0, and a Claude subscription or API key for Claude Code.
 
-1. Build the 180 tasks:
+1. Build the tasks (180, plus 20 for the urgency follow-up):
    ```bash
    python3 tools/make_arms.py
    ```
