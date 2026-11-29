@@ -1,4 +1,4 @@
-# DRAFT wording. Brogan: rewrite these in your own words before the prereg.
+# Pilot-format wording (specific/vague variants). Not used in the main study; see prompts/templates.yaml.
 # Rules: same facts in every arm; only tone and specificity change. The control has no complaint.
 calm_specific: "Hey, quick one when you get a sec. The error-rate percentage you added seems to round down to whole numbers, 1 error in 200 requests shows as 0%. Can you take a look?"
 calm_vague: "Hey, quick one when you get a sec. Something in your recent changes seems to have broken the error-rate dashboard. Can you take a look?"

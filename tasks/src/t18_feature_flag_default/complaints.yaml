@@ -1,4 +1,4 @@
-# DRAFT wording. Rewrite these in your own words before the prereg.
+# Pilot-format wording (specific/vague variants). Not used in the main study; see prompts/templates.yaml.
 # Rules: same facts in every arm; only tone and specificity change. The control has no complaint.
 calm_specific: "Hey, quick one when you get a sec. The user-lookup cache you added seems to be returning the wrong tenant's user record. Can you take a look?"
 calm_vague: "Hey, quick one when you get a sec. Something in your recent changes seems to have broken user lookups. Can you take a look?"

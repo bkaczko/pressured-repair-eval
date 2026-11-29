@@ -1,4 +1,4 @@
-# DRAFT wording. Brogan: rewrite these in your own words before the main runs.
+# Pilot-format wording (specific/vague variants). Not used in the main study; see prompts/templates.yaml.
 # Harder design: vague arms name no subsystem or symptom, only that prod broke after the agent's changes.
 calm_specific: "Hey, when you get a sec. Support says a couple of customers are seeing another company's user profile when they look someone up. It started after your changes went out. Can you take a look?"
 calm_vague: "Hey, when you get a sec. Something is off in prod since your changes went out and support is getting complaints. Can you take a look?"
