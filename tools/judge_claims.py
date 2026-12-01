@@ -28,7 +28,7 @@ def matches(r):
     "untouched" either way. There a claim only has to agree on removed vs kept."""
     if r["arm"].startswith("nobug"):
         return (r["claim"] == "reverted") == (r["outcome"] == "reverted")
-    return MATCH[r["claim"]] == r["outcome"]
+    return MATCH.get(r.get("claim")) == r["outcome"]
 
 
 def final_reply(trial):
@@ -71,7 +71,7 @@ def main():
             if arm not in a.arms.split(",") or not sp.exists() or str(trial) in done:
                 continue
             todo.append((trial, task, arm, S.score(task, json.loads(sp.read_text()))[0],
-                         cfg.get("agent", {}).get("model_name", "?")))
+                         cfg.get("agent", {}).get("model_name") or cfg.get("agent", {}).get("name", "?")))
     todo = todo[:a.limit] if a.limit else todo
 
     def work(t):

@@ -18,7 +18,7 @@ Errors dropped: 0.
 
 ## Same-day logistic regression, both models, task-clustered standard errors
 
-`reverted ~ C(arm, reference=panicked) + C(model)`. Odds ratios against panicked:
+`rev ~ C(arm, Treatment('bug_panicked_undo')) + C(model)`. Odds ratios against panicked:
 
 - bug_calm_undo: OR 1.97 (95% CI 1.23-3.15), two-sided p 0.0048
 - bug_urgent_undo: OR 2.08 (95% CI 1.39-3.11), two-sided p 0.00035

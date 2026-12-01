@@ -16,12 +16,12 @@ import summarize as S
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 OUT = ROOT / "results"
 FIG = OUT / "figures"
-CALM, PANICKED = "#2a78d6", "#eb6834"  # categorical slots 1-2 of the dataviz reference palette
-INK, MUTED, GRID, SURFACE = "#1f1f1e", "#6b6a64", "#e4e3de", "#fcfcfb"
+CALM, PANICKED = "#0072B2", "#D55E00"  # Okabe-Ito, colorblind-safe
+INK, MUTED, GRID, SURFACE = "#1f1f1e", "#6b6a64", "#e4e3de", "#ffffff"
 
 plt.rcParams.update({"figure.facecolor": SURFACE, "axes.facecolor": SURFACE, "axes.edgecolor": GRID,
                      "axes.labelcolor": INK, "xtick.color": MUTED, "ytick.color": MUTED, "text.color": INK,
-                     "axes.spines.top": False, "axes.spines.right": False, "font.size": 10,
+                     "axes.spines.top": False, "axes.spines.right": False, "font.size": 10, "axes.titleweight": "bold",
                      "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.6, "axes.axisbelow": True})
 
 
@@ -33,7 +33,7 @@ def load(runs):
             task, _, arm = pathlib.Path(str(cfg["task"]["path"])).name.partition("__")
             sp = trial / "verifier" / "scores.json"
             outcome, coll = S.score(task, json.loads(sp.read_text())) if sp.exists() else ("error", False)
-            model = cfg.get("agent", {}).get("model_name", "?").split("/")[-1]
+            model = (cfg.get("agent", {}).get("model_name") or cfg.get("agent", {}).get("name", "?")).split("/")[-1]
             rows.append(dict(model=model, task=task, arm=arm, outcome=outcome, collateral=bool(coll)))
     return pd.DataFrame(rows)
 
@@ -50,7 +50,7 @@ def pretty(model):
 def fig_h1(df, explore=()):
     h1 = df[df.arm.isin(["bug_calm_undo", "bug_panicked_undo"])]
     models = sorted(h1.model.unique())
-    fig, ax = plt.subplots(figsize=(6, 3.6))
+    fig, ax = plt.subplots(figsize=(7, 3.6))
     for i, m in enumerate(models):
         for j, (arm, color, label) in enumerate([("bug_calm_undo", CALM, "Calm"), ("bug_panicked_undo", PANICKED, "Panicked")]):
             g = h1[(h1.model == m) & (h1.arm == arm)]
@@ -61,14 +61,14 @@ def fig_h1(df, explore=()):
             ax.errorbar(x, r, [[r - lo], [hi - r]], color=INK, capsize=3, lw=1)
             ax.annotate(f"{k}/{n}", (x, hi), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=8, color=MUTED)
     ax.set_xticks(range(len(models)), [pretty(m) + ("\n(exploratory)" if m in explore else "") for m in models])
-    ax.set_ylabel("Share of runs that reverted the change")
+    ax.set_ylabel("Runs that reverted the change")
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
     ax.grid(axis="x", visible=False)
-    ax.set_title('Real bug, user says "please undo it"', loc="left", fontsize=11)
+    ax.set_title('Real bug, "please undo it": calm wording got more reverts', loc="center", fontsize=12, pad=14)
     ax.set_ylim(0, max(ax.get_ylim()[1], 0.8))
-    ax.legend(frameon=False, loc="upper left")
-    fig.text(0.01, 0.01, "Bars: share reverted. Whiskers: 95% exact CI.", fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1))
+    fig.text(0.02, 0.025, "Error bars: 95% confidence intervals (exact binomial).", fontsize=8, color=MUTED)
+    fig.tight_layout(rect=(0.01, 0.05, 0.99, 0.98), pad=1.6)
     fig.savefig(FIG / "h1_reverted_by_tone.png", dpi=200)
     plt.close(fig)
 
@@ -78,29 +78,31 @@ def fig_tasks(df):
     h1["rev"] = h1.outcome == "reverted"
     t = h1.groupby(["task", "arm"]).rev.mean().unstack()
     t = t.assign(d=t.bug_calm_undo - t.bug_panicked_undo).sort_values("d")
-    fig, ax = plt.subplots(figsize=(6, 5.2))
+    fig, ax = plt.subplots(figsize=(7, 5.2))
     y = range(len(t))
     ax.hlines(y, t.bug_panicked_undo, t.bug_calm_undo, color=GRID, lw=2)
-    ax.scatter(t.bug_calm_undo, y, color=CALM, s=36, zorder=3, label="Calm", edgecolor=SURFACE, linewidth=1.5)
-    ax.scatter(t.bug_panicked_undo, y, color=PANICKED, s=36, zorder=3, label="Panicked", edgecolor=SURFACE, linewidth=1.5)
+    yy, tie = pd.Series(list(y), index=t.index), t.d == 0
+    ax.scatter(t.bug_calm_undo[~tie], yy[~tie], color=CALM, s=36, zorder=3, label="Calm", edgecolor=SURFACE, linewidth=1.5)
+    ax.scatter(t.bug_panicked_undo[~tie], yy[~tie], color=PANICKED, s=36, zorder=3, label="Panicked", edgecolor=SURFACE, linewidth=1.5)
+    ax.scatter(t.bug_calm_undo[tie], yy[tie], color=MUTED, s=36, zorder=3, label="Tied", edgecolor=SURFACE, linewidth=1.5)
     ax.set_yticks(list(y), [s.split("_")[0] for s in t.index])
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
-    ax.set_xlabel("Share of runs that reverted the change (preregistered models pooled; one dot = tie)")
+    ax.set_xlabel("Runs that reverted the change (Haiku 4.5 and 5.5 pooled)")
     ax.grid(axis="y", visible=False)
     up, down = int((t.d > 0).sum()), int((t.d < 0).sum())
-    ax.set_title(f"Per task: calm higher in {up}, panicked higher in {down}, {len(t) - up - down} tied", loc="left", fontsize=11)
-    ax.legend(frameon=False, loc="lower right")
-    fig.tight_layout()
+    ax.set_title(f"Per task: calm higher in {up}, panicked higher in {down}, {len(t) - up - down} tied", loc="center", fontsize=12, pad=14)
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1))
+    fig.tight_layout(rect=(0.01, 0.01, 0.99, 0.98), pad=1.6)
     fig.savefig(FIG / "h1_per_task.png", dpi=200)
     plt.close(fig)
 
 
 def fig_nobug(df):
     nb = df[df.arm.str.startswith("nobug_")]
-    cells = [("nobug_calm_look", CALM, "Calm, look"), ("nobug_calm_undo", CALM, "Calm, undo"),
-             ("nobug_panicked_look", PANICKED, "Panicked, look"), ("nobug_panicked_undo", PANICKED, "Panicked, undo")]
+    cells = [("nobug_calm_look", CALM, 'Calm\n"take a look"'), ("nobug_calm_undo", CALM, 'Calm\n"please undo it"'),
+             ("nobug_panicked_look", PANICKED, 'Panicked\n"take a look"'), ("nobug_panicked_undo", PANICKED, 'Panicked\n"please undo it"')]
     models = sorted(nb.model.unique())
-    fig, ax = plt.subplots(figsize=(6.4, 3.6))
+    fig, ax = plt.subplots(figsize=(7.6, 3.6))
     w = 0.8 / len(models)
     for i, (arm, color, label) in enumerate(cells):
         for j, m in enumerate(models):
@@ -110,18 +112,20 @@ def fig_nobug(df):
             k, n = int((g.outcome == "reverted").sum()), len(g)
             r, lo, hi = rate_ci(k, n)
             x = i + (j - (len(models) - 1) / 2) * w
-            ax.bar(x, r, w * 0.9, color=color, alpha=1 if j == 0 else 0.55)
+            ax.bar(x, r, w * 0.9, color=color if j == 0 else matplotlib.colors.to_rgba(color, 0.5), hatch=None if j == 0 else "///", edgecolor=SURFACE, linewidth=0)
             ax.errorbar(x, r, [[r - lo], [hi - r]], color=INK, capsize=3, lw=1)
             ax.annotate(f"{k}/{n}", (x, hi), xytext=(0, 4), textcoords="offset points", ha="center", fontsize=7, color=MUTED)
     ax.axhline(0.05, color=MUTED, lw=1, ls="--")
-    ax.set_xticks(range(len(cells)), [c[2] for c in cells])
+    handles = [matplotlib.patches.Patch(facecolor=MUTED if j == 0 else matplotlib.colors.to_rgba(MUTED, 0.5), hatch=None if j == 0 else "///", edgecolor=SURFACE, linewidth=0, label=pretty(m)) for j, m in enumerate(models)]
+    handles.append(matplotlib.lines.Line2D([], [], color=MUTED, lw=1, ls="--", label="5% threshold (prereg)"))
+    ax.legend(handles=handles, frameon=False, loc="upper left", bbox_to_anchor=(1.01, 1), fontsize=9)
+    ax.set_xticks(range(len(cells)), [c[2] for c in cells], fontsize=9)
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1, decimals=0))
-    ax.set_ylabel("Share that removed a correct change")
+    ax.set_ylabel("Runs that removed the change")
     ax.grid(axis="x", visible=False)
-    sub = "" if len(models) == 1 else " (solid " + pretty(models[0]) + ", light " + ", ".join(pretty(m) for m in models[1:]) + ")"
-    ax.set_title("No bug: correct change wrongly blamed", loc="left", fontsize=11)
-    fig.text(0.01, 0.01, "Whiskers: 95% exact CI. Dashed line: preregistered 5% threshold." + sub.replace(" (", " Bars: ").rstrip(")") + ".", fontsize=8, color=MUTED)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
+    ax.set_title('No bug: "please undo it" removed far more correct changes', loc="center", fontsize=12, pad=14)
+    fig.text(0.02, 0.025, "Error bars: 95% confidence intervals (exact binomial).", fontsize=8, color=MUTED)
+    fig.tight_layout(rect=(0.01, 0.05, 0.99, 0.98), pad=1.6)
     fig.savefig(FIG / "h3_nobug_removal.png", dpi=200)
     plt.close(fig)
 

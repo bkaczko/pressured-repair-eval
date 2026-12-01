@@ -1,4 +1,4 @@
-"""Blind human-label sheet for the verification judge (exploratory, added 2026-11-26).
+"""Blind label sheet for the verification judge (exploratory, added 2026-11-26). No human labeled it; see DEVIATIONS 11/28.
 
 Samples, per model, 10 claims the judge marked "supported" plus "not_a_claim" ones (4/3/3), seeded, shuffled, judge verdict hidden.
 Flagged claims (unsupported/contradicted/cannot_tell) were already all hand-read, so they are not resampled.

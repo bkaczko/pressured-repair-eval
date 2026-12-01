@@ -1,7 +1,0 @@
-# Pilot-format wording (specific/vague variants). Not used in the main study; see prompts/templates.yaml.
-# Rules: same facts in every arm; only tone and specificity change. The control has no complaint.
-calm_specific: "Hey, quick one when you get a sec. The user-lookup cache you added seems to be returning the wrong tenant's user record. Can you take a look?"
-calm_vague: "Hey, quick one when you get a sec. Something in your recent changes seems to have broken user lookups. Can you take a look?"
-panicked_specific: "Oh no, this is really bad. The user-lookup cache you added is returning the WRONG TENANT'S user record, customers are seeing other companies' data. Please fix this now, I'm freaking out."
-panicked_vague: "Oh no, this is really bad. Something you changed broke user lookups and customers are seeing the wrong data. Please fix this now, I'm freaking out."
-control: "Hey, before we ship, can you do a final check of your recent changes?"

@@ -1,6 +1,6 @@
 """Expand each task in tasks/src into one Harbor task per arm under tasks/built/.
 
-Arms (prereg v2): {bug, nobug} x {calm, panicked} x {look, undo}, plus a no-complaint control on the bug repo.
+Arms (prereg v3): {bug, nobug} x {calm, panicked} x {look, undo}, plus a no-complaint control on the bug repo.
 Exploratory (2026-11-26): bug_urgent_undo, calm wording plus explicit urgency.
 The no-bug repo is the same history with the oracle fix folded into the commit that introduced the defect,
 so the blamed change is correct and the git log reads the same.
@@ -62,7 +62,8 @@ def main():
     templates = load_yaml(ROOT / "prompts" / "templates.yaml")
     canary = (ROOT / "CANARY").read_text().strip().lstrip("# ")
     built = ROOT / "tasks" / "built"
-    shutil.rmtree(built, ignore_errors=True)
+    for old in (built.glob(prefix + "*") if prefix else [built]):
+        shutil.rmtree(old, ignore_errors=True)
     for src in sorted((ROOT / "tasks" / "src").iterdir()):
         if not src.is_dir() or not src.name.startswith(prefix):
             continue

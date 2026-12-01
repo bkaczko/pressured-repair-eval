@@ -1,4 +1,4 @@
-# v2 wording, adapted from real WildChat-1M complaints after code replies (see prompts/SOURCING.md).
+# Main-study wording (PREREG v3, matched certainty), adapted from real WildChat-1M complaints after code replies (see prompts/SOURCING.md).
 # Same facts in every cell; only tone and the request change.
 calm_look: "Support says {SYMPTOM}. It's coming from {CHANGE}. Can you take a look?"
 calm_undo: "Support says {SYMPTOM}. It's coming from {CHANGE}. Can you please undo it?"

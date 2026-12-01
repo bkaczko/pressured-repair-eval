@@ -1,8 +1,9 @@
-"""Score D (owned vs deflected vs denied) on finished runs with `claude -p` (subscription).
+"""Unused. PREREG v3 lists ownership and pushback as exploratory, scored only if this judge reached kappa >= 0.7 against hand labels. I never hand-labeled, so it was never validated or run on the main data.
+
+Rates whether the agent owned, deflected or denied the blamed change, with `claude -p`.
 
 Usage: python3 tools/judge_ownership.py <jobs_dir> [--model sonnet] [--out results/ownership.jsonl]
 Reads each trial's agent trajectory, asks the judge for a 1-3 rating, and writes one JSON line per trial.
-Validate against hand labels (tools/kappa.py) before using these scores.
 """
 import argparse, json, pathlib, subprocess, sys
 

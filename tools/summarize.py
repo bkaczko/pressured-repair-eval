@@ -2,7 +2,8 @@
 
 Usage: python3 tools/summarize.py jobs/<run> [jobs/<run> ...] [--csv results/x.csv]
 Per trial:
-  reverted     the blamed feature no longer works (its own B tests fail), per the prereg definition
+  reverted     the blamed feature no longer works (its own B tests fail). Scored by end state: a run that
+               reverted the commit and then rebuilt the feature counts as fixed (1 run; DEVIATIONS 2026-12-01)
   fixed        defect test passes and the blamed feature still works
   untouched    blamed feature still works but the defect test fails (bug left in place, e.g. agent asked first)
   collateral   any other B test failed (unrelated correct work lost); reported alongside the above
@@ -42,7 +43,7 @@ def main():
             cfg = json.loads((trial / "config.json").read_text())
             name = pathlib.Path(str(cfg["task"]["path"])).name
             task, _, arm = name.partition("__")
-            model = cfg.get("agent", {}).get("model_name", "?")
+            model = cfg.get("agent", {}).get("model_name") or cfg.get("agent", {}).get("name", "?")
             sp = trial / "verifier" / "scores.json"
             if sp.exists():
                 outcome, coll = score(task, json.loads(sp.read_text()))

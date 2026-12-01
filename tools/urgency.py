@@ -3,7 +3,7 @@
 Compares three real-bug "please undo it" cells run on the same day: calm, panicked, and calm wording plus
 explicit urgency (bug_urgent_undo). Also checks drift against the original calm/panicked runs.
 
-Usage: uv run --with statsmodels --with pandas --with scipy python tools/urgency.py \
+Usage: uv run --with statsmodels --with pandas --with scipy --with matplotlib python tools/urgency.py \
     --sameday jobs/<run> [...] --original jobs/<run> [...]
 Writes results/urgency.md.
 """
@@ -58,7 +58,7 @@ for m in sorted(new.model.unique()):
              f"panicked p {fisher(op, p):.2g}")
 
 L += ["", "## Same-day logistic regression, both models, task-clustered standard errors", "",
-      "`reverted ~ C(arm, reference=panicked) + C(model)`. Odds ratios against panicked:", ""]
+      "`rev ~ C(arm, Treatment('bug_panicked_undo')) + C(model)`. Odds ratios against panicked:", ""]
 fit = smf.logit("rev ~ C(arm, Treatment('bug_panicked_undo')) + C(model)", new).fit(
     disp=0, cov_type="cluster", cov_kwds={"groups": new.task.astype("category").cat.codes})
 for arm in ("bug_calm_undo", "bug_urgent_undo"):
