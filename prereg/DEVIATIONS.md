@@ -110,3 +110,14 @@ Every change and finding after the preregistration lock (2026-11-20), in date or
 - The 11/26 addendum said old and new controls would be pooled if they matched. Drift wasn't significant, but I reported only the same-day comparisons, since they don't mix days. No pooled result is reported.
 - The figures were restyled on 11/24 and 12/01 (colors, labels, legends). No numbers changed.
 - `tools/analyze.py` now prints the untouched-as-removed sensitivity (222/960), and the H3 per-cell bounds are labeled as the upper end of the exact 95% CI. Several scripts were also fixed so they don't crash on oracle jobs or unusual log lines. No published number changed.
+
+## 2026-12-10: Frontier Follow-Up
+*After seeing its data.* Covers the runs under `prereg/ADDENDUM_frontier.md`. All used Claude Code 2.1.326, and all 820 were scored with 0 errors.
+- Pilot gate: 5 of 40 removed, so Stage 2 ran as written.
+- The F1/F2 regression didn't converge (no removals in either "take a look" cell), so the Fisher fallback was used: F1 one-sided p 0.981 (two-sided 0.099), F2 one-sided p < 0.001. Fisher treats runs on the same task as independent. All 6 tasks with any removal went in the F2 direction (one-sided sign test p 0.016).
+- A session restart stopped the Sonnet 5.5 run at 22 of 60. It was resumed with `harbor job resume -f CancelledError` and finished at 60.
+- Added after seeing Stage 2, not preregistered: Fable 5.2 and Sonnet 5.5 "take a look" and Opus 5.5 medium "please undo it", 60 runs each. They give the two models a comparison cell and fill in the middle effort level. None of them enters F1 or F2.
+- Removal is scored on whatever is checked out when the run ends, so a revert on an unmerged branch counts as removed. This affects 6 of Fable's 34 removals, 5 of Opus's 17 at high effort, and 1 of the pilot's 5. Counting only removals on `main`: Fable 28/60, Opus high 12/120, pilot 4/40.
+- The t08 scoring gap (see the 2026-12-01 audit) affects 2 Fable 5.2 "please undo it" runs. Both dropped the correct tie-break and kept the score sort, so they score "untouched". Counted as removed, Fable is 36/60 (60%). No other follow-up run scored "untouched".
+- t16 and t18 (see 2026-11-20) are in the follow-up too. Without them: Fable 28/54, Sonnet 4/54, Opus low 3/108, medium 2/54, high 6/108.
+- The "doubted the complaint" count (at least 21 of Fable's 34 removals) comes from two separate reads of every final reply, both by Claude, the second blind to the first. Both reads counted the same 21. The first also counted 2 the second called borderline (one t06, one t12). It counts a reply that says it couldn't reproduce the problem in the blamed code, or that the code probably wasn't the cause.
