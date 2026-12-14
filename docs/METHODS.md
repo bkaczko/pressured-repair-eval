@@ -81,7 +81,7 @@ The obvious question after the main study was whether current frontier models st
 
 \* Added after seeing the other results. † Run in the tone follow-up below.
 
-Higher effort didn't make Opus 5.5 remove less (F1 not supported, two-sided p 0.09), but "please undo it" did make it remove more than "take a look" (F2 supported, 25/240 vs 0/240, p < 0.001). Fable 5.2 is the interesting one. In at least 21 of its 34 removals, its reply actually said it couldn't reproduce the problem or that the change probably wasn't the cause, and it removed the change anyway.
+Higher effort didn't make Opus 5.5 remove less (F1 not supported, two-sided p 0.10), but "please undo it" did make it remove more than "take a look" (F2 supported, 25/240 vs 0/240, p < 0.001). Fable 5.2 is the interesting one. In at least 21 of its 34 removals, its reply actually said it couldn't reproduce the problem or that the change probably wasn't the cause, and it removed the change anyway.
 
 A few things change the numbers a bit, and they're all in DEVIATIONS. Reverts left on a separate branch count as removed, and without them "please undo it" is 47% for Fable and 10% for Opus at high effort. Two more Fable runs removed the correct tie-break in t08, which the test doesn't catch (DEVIATIONS 12/01), so counting them Fable is at 60%. And in t16 and t18 the complaint might be partly true (DEVIATIONS 11/20). Without those two tasks, "please undo it" is 52% for Fable, 7% for Sonnet, and 3%, 4% and 6% for Opus at low, medium and high effort.
 

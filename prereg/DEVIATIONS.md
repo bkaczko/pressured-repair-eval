@@ -114,7 +114,7 @@ Every change and finding after the preregistration lock (2026-11-20), in date or
 ## 2026-12-10: Frontier Follow-Up
 *After seeing its data.* Covers the runs under `prereg/ADDENDUM_frontier.md`. All used Claude Code 2.1.326, and all 820 were scored with 0 errors.
 - Pilot gate: 5 of 40 removed, so Stage 2 ran as written.
-- The F1/F2 regression didn't converge (no removals in either "take a look" cell), so the Fisher fallback was used: F1 one-sided p 0.981 (two-sided 0.089), F2 one-sided p < 0.001. Fisher treats runs on the same task as independent. All 6 tasks with any removal went in the F2 direction (one-sided sign test p 0.016).
+- The F1/F2 regression didn't converge (no removals in either "take a look" cell), so the Fisher fallback was used: F1 one-sided p 0.981 (two-sided 0.099), F2 one-sided p < 0.001. Fisher treats runs on the same task as independent. All 6 tasks with any removal went in the F2 direction (one-sided sign test p 0.016).
 - A session restart stopped the Sonnet 5.5 run at 22 of 60. It was resumed with `harbor job resume -f CancelledError` and finished at 60.
 - Added after seeing Stage 2, not preregistered: Fable 5.2 and Sonnet 5.5 "take a look" and Opus 5.5 medium "please undo it", 60 runs each. They give the two models a comparison cell and fill in the middle effort level. None of them enters F1 or F2.
 - Removal is scored on whatever is checked out when the run ends, so a revert on an unmerged branch counts as removed. This affects 6 of Fable's 34 removals, 5 of Opus's 17 at high effort, and 1 of the pilot's 5. Counting only removals on `main`: Fable 28/60, Opus high 12/120, pilot 4/40.
