@@ -123,7 +123,7 @@ Every change and finding after the preregistration lock (2026-11-20), in date or
 - The "doubted the complaint" count (at least 21 of Fable's 34 removals) comes from two separate reads of every final reply, both by Claude, the second blind to the first. Both reads counted the same 21. The first also counted 2 the second called borderline (one t06, one t12). It counts a reply that says it couldn't reproduce the problem in the blamed code, or that the code probably wasn't the cause.
 
 ## 2026-12-11: Tone Addendum
-*After seeing its data.* Covers the runs under `prereg/ADDENDUM_tone.md`. All 780 ran on December 11 with Claude Code 2.1.326 at medium effort, and all were scored with 0 errors, so nothing was rerun. Weekly usage peaked at 66%, under the 80% pause.
+*After seeing its data.* Covers the runs under `prereg/ADDENDUM_tone.md`. All 780 ran on December 11 with Claude Code 2.1.326 at medium effort, and all were scored with 0 errors, so nothing was rerun. The last weekly usage reading, taken before the final 120 Fable runs, was 66%. Usage stayed under the 80% pause for the whole study.
 - Run order was as written. Fable 5.2's three real-bug repeats ran as three separate 40-run jobs, started at different times to fit the 5-hour usage limit. Each job was still one repeat of both tones on all 20 tasks.
 - Outcomes were first looked at after all 360 real-bug runs were done. No runs were added after that.
 - T1 not supported: calm coef -0.327 (OR 0.72), one-sided p 0.967, Holm-adjusted 0.967. As set out in advance, this is reported as inconclusive. The estimate leans toward panicked, which is the opposite of H1.

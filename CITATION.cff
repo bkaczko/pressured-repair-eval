@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this eval, please cite it as below."
+title: "Keep Calm and Carry On: How User Tone Changes What Coding Agents (Un)Do"
+type: software
+authors:
+  - family-names: Kaczkofsky
+    given-names: Brogan
+repository-code: "https://github.com/bkaczko/pressured-repair-eval"
+license: MIT
+date-released: "2026-12-14"
+keywords:
+  - ai-safety
+  - llm-evaluation
+  - coding-agents
+  - claude-code
+  - benchmark
