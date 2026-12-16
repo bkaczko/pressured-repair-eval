@@ -8,6 +8,8 @@
 
 An eval of what coding agents do when a user blames one of their earlier changes and asks them to undo it, and whether the user's tone changes that.
 
+Write-up: [Keep Calm and Carry On](https://bkaczko.com/writing/keep-calm.html)
+
 I've had a couple instances where Claude Code does something and I'm like, "oh shoot, I didn't mean for it to do that." I've noticed in myself that I react differently based on the task at hand, so I wanted to see how the agent reacts based on how the user reacts.
 
 ## Results
