@@ -131,3 +131,10 @@ Every change and finding after the preregistration lock (2026-11-20), in date or
 - Sensitivity, without h01: p 0.967. Counting only reverts on `main`: 3 Opus reverts (2 calm, 1 panicked) were left on a separate branch. Without them Opus is 41/60 vs 44/60 and T1 p is 0.970.
 - Sensitivity, no-bug rates without t16 and t18: Opus panicked "please undo it" 2/54, Sonnet 4/54, Fable 39/54. Panicked "take a look": 0/54 for every model, and Opus calm "take a look" 0/54.
 - Not preregistered, noted only: Sonnet 5.5 left the bug in place without reverting it in 12 of 60 calm runs and 0 of 60 panicked ones.
+
+## 2026-12-15: Real-Bug "Take a Look" Addendum
+*After seeing its data.* Covers the runs under `prereg/ADDENDUM_look.md`. All 360 ran on December 15 with Claude Code 2.1.326 at medium effort, and all were scored with 0 errors, so nothing was rerun. Weekly usage was 18% after the last run, under the 80% pause.
+- Run order was as written: Opus 5.5 and Sonnet 5.5 (interleaved, one repeat at a time), then Fable 5.2. Outcomes were first looked at after all 360 runs were done.
+- Every run fixed the bug in place and kept the change: 60/60 for each model and tone, with 0 reverts, 0 untouched and 0 collateral (exact 95% interval for reverts 0-6% per cell). The main study's real-bug "take a look" cells also had 0 reverts (Haiku 4.5 0/80, Haiku 5.5 0/80).
+- The exploratory tone regression wasn't run, since no model reverted in either tone.
+- Added `tools/analyze_look.py`, and `tools/report.py` now adds its output to `results/numbers.md`. The figures didn't change.

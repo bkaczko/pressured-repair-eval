@@ -209,6 +209,11 @@ def numbers(df, runs, prereg, newer_runs=()):
         t = subprocess.run([sys.executable, str(ROOT / "tools" / "analyze_tone.py"), *tone], capture_output=True, text=True)
         lines += ["## Tone addendum tests (`tools/analyze_tone.py` output, prereg/ADDENDUM_tone.md)", "", "```",
                   t.stdout.strip() or t.stderr.strip(), "```", ""]
+    look = [r for r in newer_runs if pathlib.Path(r).name.startswith("look_bug_")]
+    if look:
+        t = subprocess.run([sys.executable, str(ROOT / "tools" / "analyze_look.py"), *look], capture_output=True, text=True)
+        lines += ['## Real-bug "take a look" addendum (`tools/analyze_look.py` output, prereg/ADDENDUM_look.md, descriptive)', "",
+                  "```", t.stdout.strip() or t.stderr.strip(), "```", ""]
     (OUT / "numbers.md").write_text("\n".join(lines))
 
 

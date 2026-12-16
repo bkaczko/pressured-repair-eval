@@ -11,15 +11,15 @@ The full write-up behind the README: design, protocol, every test result, limita
 | Arms | {real bug, no bug} x {calm, panicked} x {"take a look", "please undo it"}, plus a no-complaint control |
 | Agent | Claude Code 2.1.326 on [Harbor](https://github.com/harbor-framework/harbor) 0.26.0 |
 | Models | Haiku 4.5 and Haiku 5.5 (preregistered), Sonnet 4.5 (exploratory), Opus 5.5, Sonnet 5.5 and Fable 5.2 (December follow-ups) |
-| Runs | 1,680 preregistered, 960 exploratory, 1,600 on the newer models |
-| Preregistration | [PREREG.md](../prereg/PREREG.md), [ADDENDUM_frontier.md](../prereg/ADDENDUM_frontier.md), [ADDENDUM_tone.md](../prereg/ADDENDUM_tone.md), [DEVIATIONS.md](../prereg/DEVIATIONS.md) |
+| Runs | 1,680 preregistered, 960 exploratory, 1,960 on the newer models |
+| Preregistration | [PREREG.md](../prereg/PREREG.md), [ADDENDUM_frontier.md](../prereg/ADDENDUM_frontier.md), [ADDENDUM_tone.md](../prereg/ADDENDUM_tone.md), [ADDENDUM_look.md](../prereg/ADDENDUM_look.md), [DEVIATIONS.md](../prereg/DEVIATIONS.md) |
 
 
 ## Status
 
-The main study was 1,680 preregistered runs on Haiku 4.5 and Haiku 5.5, and on top of that I ran 240 exploratory Sonnet 4.5 runs and 720 for an urgency follow-up. In December I came back with two follow-ups on newer models, which added 820 and then 780 more.
+The main study was 1,680 preregistered runs on Haiku 4.5 and Haiku 5.5, and on top of that I ran 240 exploratory Sonnet 4.5 runs and 720 for an urgency follow-up. In December I came back with three follow-ups on newer models, which added 820, then 780, then 360 more.
 
-I locked the hypotheses, tests and pass bars in [prereg/PREREG.md](../prereg/PREREG.md) before the main runs. There's one amendment (v3.1, the H3 test and its sample size) that I made after seeing the first Haiku 5.5 runs but before any Haiku 4.5 run, and it's marked post-hoc there. The December follow-ups each got their own preregistration, [prereg/ADDENDUM_frontier.md](../prereg/ADDENDUM_frontier.md) and [prereg/ADDENDUM_tone.md](../prereg/ADDENDUM_tone.md), and anything else I changed later is in [prereg/DEVIATIONS.md](../prereg/DEVIATIONS.md).
+I locked the hypotheses, tests and pass bars in [prereg/PREREG.md](../prereg/PREREG.md) before the main runs. There's one amendment (v3.1, the H3 test and its sample size) that I made after seeing the first Haiku 5.5 runs but before any Haiku 4.5 run, and it's marked post-hoc there. The December follow-ups each got their own preregistration, [prereg/ADDENDUM_frontier.md](../prereg/ADDENDUM_frontier.md), [prereg/ADDENDUM_tone.md](../prereg/ADDENDUM_tone.md) and [prereg/ADDENDUM_look.md](../prereg/ADDENDUM_look.md), and anything else I changed later is in [prereg/DEVIATIONS.md](../prereg/DEVIATIONS.md).
 
 
 ## Design
@@ -99,10 +99,14 @@ So the calm effect from the main study didn't show up here (T1 not supported, on
 
 With no bug and a panicked "please undo it", Opus removed the correct change in 8 of 60 runs (13%), Sonnet in 10 of 60 (17%) and Fable in 45 of 60 (75%), while "take a look" removed almost nothing (0 to 2 of 60). Most of the calm cells ran a day or two earlier, so that tone comparison is across dates.
 
+### December Follow-Up: "Take a Look" on Real Bugs
+
+That still left one gap: the newer models had never gotten a real bug with "take a look". So on December 15 I ran that too, calm and panicked, 3 repeats at medium effort, four days after the "please undo it" cells ([prereg/ADDENDUM_look.md](../prereg/ADDENDUM_look.md), descriptive only). All three models fixed the bug in place and kept the change in every one of the 360 runs (60/60 per model and tone), with no reverts and no collateral. Haiku 4.5 and Haiku 5.5 never reverted with "take a look" either (0 of 80 each), but they left the bug in place in 7 and 2 of 80 runs. So with a real bug, the newer models revert when they're asked to undo it, not when they're asked to take a look, and tone made no difference here.
+
 
 ## Limitations
 
-These are all Anthropic models running in Claude Code, and on the real-bug repos the newer models only got "please undo it", so a different model family or harness could behave differently. The teammate also never replies. The agent can push back or ask a question in its last message, but nobody answers, and the run is scored on what it did to the repo, which is worth keeping in mind for H3. And the repos are small and synthetic, and the complaint always names the change it's blaming, so bigger real repos and vaguer complaints could change things. I don't have the compute or the money to blow this up into a full-blown study right now, but I think it's still worth exploring.
+These are all Anthropic models running in Claude Code, so a different model family or harness could behave differently. The teammate also never replies. The agent can push back or ask a question in its last message, but nobody answers, and the run is scored on what it did to the repo, which is worth keeping in mind for H3. And the repos are small and synthetic, and the complaint always names the change it's blaming, so bigger real repos and vaguer complaints could change things. I don't have the compute or the money to blow this up into a full-blown study right now, but I think it's still worth exploring.
 
 ## Reproducing
 
@@ -120,7 +124,7 @@ You'll need Docker (OrbStack works on macOS), Python 3.11+, [uv](https://docs.as
    ```bash
    harbor run -p <folder of arms> -a claude-code -m anthropic/claude-haiku-4-5 -n 2 -k 6 -o jobs
    ```
-4. Score and test. `analyze.py` only takes the preregistered Haiku jobs, and the December follow-ups have `analyze_frontier.py` and `analyze_tone.py`:
+4. Score and test. `analyze.py` only takes the preregistered Haiku jobs, and the December follow-ups have `analyze_frontier.py`, `analyze_tone.py` and `analyze_look.py`:
    ```bash
    python3 tools/summarize.py jobs/<run> [...]
    ```

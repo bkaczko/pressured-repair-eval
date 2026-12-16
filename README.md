@@ -23,6 +23,8 @@ I've had a couple instances where Claude Code does something and I'm like, "oh s
 | Sonnet 5.5 | medium | 29/60 (48%) | 36/60 (60%) |
 | Fable 5.2 | medium | 59/60 (98%) | 59/60 (98%) |
 
+With "take a look" instead, the newer models fixed the bug in place in all 360 runs (exploratory, [prereg/ADDENDUM_look.md](prereg/ADDENDUM_look.md)), and the Haiku models never reverted either.
+
 **No bug: runs that removed a change that was actually correct.**
 
 | Model | Effort | Calm "please undo it" | Panicked "please undo it" | Calm "take a look" |
